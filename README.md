@@ -75,7 +75,7 @@ All powered by a **Gemma 4 model fine-tuned with LoRA** on a structured reasonin
 
 ## ✨ Features
 
-### 🖥️ Gradio Web App ([Live Demo](https://huggingface.co/spaces/DestinBir/buzy-ai))
+### 🖥️ Streamlit Web App ([Live Demo](https://huggingface.co/spaces/DestinBir/buzy-ai))
 Upload documents, images, and audio — ask a business question — get a structured Markdown report with citations. Runs on Hugging Face Spaces or locally.
 
 ### 📓 Kaggle Notebook (`notebooks/`)
@@ -117,10 +117,12 @@ pip install -r requirements.txt
 ### 3. Run locally
 
 ```bash
-python app.py
+streamlit run app.py
 ```
 
-Open `http://localhost:7860` in your browser.
+Open `http://localhost:8501` in your browser.
+
+> **Requires a CUDA GPU.** Gemma 4 is loaded in 4-bit and the app refuses to start on CPU. A T4 (Kaggle, Colab or a Hugging Face Space) is enough. OCR on scanned PDFs and images also needs the `tesseract-ocr` system package with the `fra` and `eng` language data.
 
 ### 4. Use cases
 
@@ -163,7 +165,7 @@ The model is fine-tuned on 4 structured reasoning examples using LoRA (r=8, 20 e
 | **Model** | [Gemma 4 (E2B-it)](https://huggingface.co/unsloth/gemma-4-E2B-it-unsloth-bnb-4bit) — 4-bit quantized |
 | **Fine-tuning** | LoRA via [Unsloth](https://github.com/unslothai/unsloth) |
 | **Fine-tuned weights** | [DestinBir/buzy-ai-gemma4-lora](https://huggingface.co/DestinBir/buzy-ai-gemma4-lora) |
-| **App** | [Gradio](https://www.gradio.app/) |
+| **App** | [Streamlit](https://streamlit.io/) |
 | **ASR** | [Whisper](https://github.com/openai/whisper) (openai/whisper-small) |
 | **Document parsing** | PyMuPDF, python-docx |
 | **Training** | [TRL (SFTTrainer)](https://huggingface.co/docs/trl/en/sft_trainer) |
@@ -175,7 +177,7 @@ The model is fine-tuned on 4 structured reasoning examples using LoRA (r=8, 20 e
 
 ```
 buzy-ai/
-├── app.py                      # Gradio web application
+├── app.py                      # Streamlit web application
 ├── requirements.txt            # Python dependencies
 ├── pyproject.toml              # Package metadata
 ├── LICENSE                     # Apache 2.0
@@ -200,6 +202,8 @@ buzy-ai/
 │   ├── model.py                # Model loading (Gemma + LoRA)
 │   ├── loaders.py              # Document/image/audio loaders
 │   ├── prompt.py               # Prompt templates
+│   ├── rag.py                  # TF-IDF knowledge base and retrieval
+│   ├── agent.py                # Tool definitions and tool-call parsing
 │   └── inference.py            # Core inference logic
 └── sample_assets/              # Example files (optional)
     └── ...
