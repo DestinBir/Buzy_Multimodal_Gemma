@@ -47,6 +47,3 @@ Thumbs.db
 *.snm
 *.toc
 *.vrb
-
-# Stray pip output files
-=*
